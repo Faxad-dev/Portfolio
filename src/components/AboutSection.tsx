@@ -1,40 +1,14 @@
-import { useEffect, useState } from 'react'
 import { ArrowUpRightIcon } from 'lucide-react'
 import { PROFILE } from '@/src/data/portfolio'
 
-interface GitHubSummary {
-  publicRepos: number
-  followers: number
-}
+const METRICS = [
+  { value: '05', label: 'Shipped Portfolio Projects' },
+  { value: '03', label: 'Core Engineering Disciplines' },
+  { value: '83', label: 'Stackscope Tech Signatures' },
+  { value: '07', label: 'Core Languages Explored' }
+]
 
 export function AboutSection() {
-  const [github, setGithub] = useState<GitHubSummary>({
-    publicRepos: 6,
-    followers: 12
-  })
-
-  useEffect(() => {
-    const controller = new AbortController()
-    fetch('https://api.github.com/users/Faxad-dev', { signal: controller.signal })
-      .then(res => (res.ok ? res.json() : null))
-      .then(data => {
-        if (data && typeof data.public_repos === 'number' && typeof data.followers === 'number') {
-          setGithub({ publicRepos: data.public_repos, followers: data.followers })
-        }
-      })
-      .catch(() => {
-        // Keep verified baseline snapshot if offline or rate-limited
-      })
-    return () => controller.abort()
-  }, [])
-
-  const metrics = [
-    { value: String(github.publicRepos).padStart(2, '0'), label: 'Public GitHub Repositories' },
-    { value: String(github.followers).padStart(2, '0'), label: 'GitHub Followers' },
-    { value: '83', label: 'Stackscope Tech Signatures' },
-    { value: '07', label: 'Core Languages Explored' }
-  ]
-
   return (
     <section id='about' aria-labelledby='about-heading' className='border-t border-[#171412]/12 bg-[#efe9df]/55 py-20 lg:py-28'>
       <div className='portfolio-wrap'>
@@ -96,7 +70,7 @@ export function AboutSection() {
             </div>
 
             <div className='mt-8 grid grid-cols-2 gap-6 sm:grid-cols-4'>
-              {metrics.map(metric => (
+              {METRICS.map(metric => (
                 <div key={metric.label}>
                   <p className='font-editorial-display text-[2.25rem] leading-none font-black tracking-[-0.03em] text-[#171412] tabular-nums'>
                     {metric.value}

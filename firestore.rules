@@ -1,0 +1,125 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isVerifiedOwnerEmail() {
+      return isEmailVerified() && request.auth.token.email == 'faadaali.98@gmail.com';
+    }
+
+    function isAdmin() {
+      return isVerifiedOwnerEmail() || (
+        isEmailVerified() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidEmail(value) {
+      return value is string
+        && value.size() >= 5
+        && value.size() <= 254
+        && value.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$');
+    }
+
+    function isValidCollaboration(data) {
+      return data.keys().hasAll(['senderName', 'senderEmail', 'topic', 'subject', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['senderName', 'senderEmail', 'topic', 'subject', 'message', 'status', 'ownerNotes', 'createdAt', 'updatedAt'])
+        && data.senderName is string
+        && data.senderName.size() >= 2
+        && data.senderName.size() <= 100
+        && isValidEmail(data.senderEmail)
+        && data.topic is string
+        && data.topic.size() <= 40
+        && data.topic in [
+          'Web & TypeScript',
+          'AI & Computer Vision',
+          'Security Tooling',
+          'Research / Open Source',
+          'Newsletter / General'
+        ]
+        && data.subject is string
+        && data.subject.size() >= 2
+        && data.subject.size() <= 160
+        && data.message is string
+        && data.message.size() >= 5
+        && data.message.size() <= 4000
+        && data.status is string
+        && data.status.size() <= 20
+        && data.status in ['new', 'in_progress', 'accepted', 'archived']
+        && (!('ownerNotes' in data) || (data.ownerNotes is string && data.ownerNotes.size() <= 2000))
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidSubscriber(data) {
+      return data.keys().hasAll(['email', 'source', 'createdAt'])
+        && data.keys().hasOnly(['email', 'name', 'source', 'createdAt'])
+        && isValidEmail(data.email)
+        && (!('name' in data) || (data.name is string && data.name.size() <= 100))
+        && data.source is string
+        && data.source.size() <= 40
+        && data.source in ['portfolio-footer', 'hero-notes']
+        && data.createdAt is timestamp;
+    }
+
+    match /collaborations/{collaborationId} {
+      allow get: if isValidId(collaborationId) && isAdmin();
+      allow list: if isVerifiedOwnerEmail() && existing().createdAt is timestamp;
+      allow create: if isValidId(collaborationId)
+        && isValidCollaboration(incoming())
+        && incoming().keys().hasOnly(['senderName', 'senderEmail', 'topic', 'subject', 'message', 'status', 'createdAt'])
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time;
+      allow update: if isSignedIn()
+        && isValidCollaboration(incoming())
+        && isValidId(collaborationId)
+        && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'ownerNotes', 'updatedAt'])
+        && incoming().senderName == existing().senderName
+        && incoming().senderEmail == existing().senderEmail
+        && incoming().topic == existing().topic
+        && incoming().subject == existing().subject
+        && incoming().message == existing().message
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(collaborationId) && isAdmin();
+    }
+
+    match /newsletter_subscribers/{subscriberId} {
+      allow get: if isValidId(subscriberId) && isAdmin();
+      allow list: if isVerifiedOwnerEmail() && existing().createdAt is timestamp;
+      allow create: if isValidId(subscriberId)
+        && isValidSubscriber(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(subscriberId) && isAdmin();
+    }
+
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isSignedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+  }
+}

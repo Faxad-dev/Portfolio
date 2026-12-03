@@ -1,0 +1,113 @@
+{
+  "entities": {
+    "Collaboration": {
+      "title": "Collaboration",
+      "description": "Direct collaboration request or inquiry submitted through the portfolio website and managed by the portfolio owner.",
+      "type": "object",
+      "properties": {
+        "senderName": {
+          "type": "string",
+          "description": "Full name of the person reaching out.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "senderEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address of the person reaching out.",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+        },
+        "topic": {
+          "type": "string",
+          "description": "Collaboration category selected by the visitor.",
+          "enum": [
+            "Web & TypeScript",
+            "AI & Computer Vision",
+            "Security Tooling",
+            "Research / Open Source",
+            "Newsletter / General"
+          ],
+          "maxLength": 40
+        },
+        "subject": {
+          "type": "string",
+          "description": "Short summary line for the collaboration request.",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "description": "Detailed collaboration message or project context.",
+          "minLength": 5,
+          "maxLength": 4000
+        },
+        "status": {
+          "type": "string",
+          "description": "Workflow state managed by the portfolio owner inside the site.",
+          "enum": ["new", "in_progress", "accepted", "archived"],
+          "maxLength": 20
+        },
+        "ownerNotes": {
+          "type": "string",
+          "description": "Private notes recorded by the portfolio owner while handling the collaboration.",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the request was submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the portfolio owner last updated the request."
+        }
+      },
+      "required": ["senderName", "senderEmail", "topic", "subject", "message", "status", "createdAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Visitor subscribed to Engineering Notes and release updates directly inside the portfolio.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Subscriber email address.",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Optional subscriber display name.",
+          "maxLength": 100
+        },
+        "source": {
+          "type": "string",
+          "description": "Portfolio surface where the subscription originated.",
+          "enum": ["portfolio-footer", "hero-notes"],
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the subscription was created."
+        }
+      },
+      "required": ["email", "source", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/collaborations/{collaborationId}": {
+      "schema": { "$ref": "#/entities/Collaboration" },
+      "description": "Publicly writable (create-only) collaboration requests readable and manageable solely by the verified portfolio owner."
+    },
+    "/newsletter_subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Publicly writable (create-only) newsletter subscriber records readable and manageable solely by the verified portfolio owner."
+    }
+  }
+}

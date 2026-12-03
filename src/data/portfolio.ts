@@ -44,7 +44,7 @@ export const PROFILE = {
   avatarUrl: '/assets/fahad-avatar.jpg',
   githubUrl: 'https://github.com/Faxad-dev',
   linkedinUrl: 'https://www.linkedin.com/in/fahad-ali-82a2043bb/',
-  instagramUrl: 'https://www.instagram.com/m_fahd.938/',
+  instagramUrl: 'https://www.instagram.com/fz_0.0/',
   orcidUrl: 'https://orcid.org/0009-0003-8349-7787',
   bioLead:
     'Computer Science undergraduate at NFC Institute of Engineering and Technology in Multan, building interactive web software, real-time computer vision tools, and practical security utilities.',
