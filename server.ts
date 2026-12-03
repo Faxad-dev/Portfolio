@@ -17,12 +17,6 @@ async function startServer() {
     await contactHandler(req, res)
   })
 
-  app.get('/google7a3a69a248034b85.html', (_req, res) => {
-    res.setHeader('X-Content-Type-Options', 'nosniff')
-    res.setHeader('Cache-Control', 'public, max-age=3600')
-    res.type('text/html; charset=utf-8').send('google-site-verification: google7a3a69a248034b85.html')
-  })
-
   const distDir = path.resolve(__dirname, 'dist')
   const isProdRuntime =
     process.env.NODE_ENV === 'production' ||

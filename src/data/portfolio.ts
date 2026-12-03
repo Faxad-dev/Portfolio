@@ -1,5 +1,3 @@
-import type { EliasBook, EliasLetter, EliasSocialLink } from '@/components/ui/elias-author-hero'
-
 export type ProjectCategory = 'all' | 'web' | 'vision' | 'security'
 
 export interface PortfolioProject {
@@ -11,7 +9,6 @@ export interface PortfolioProject {
   categoryLabel: string
   year: string
   language: string
-  accentBg: string
   coverImage: string
   coverAlt: string
   stack: string[]
@@ -20,20 +17,6 @@ export interface PortfolioProject {
   highlights: string[]
   githubUrl: string
   liveUrl?: string
-}
-
-export interface ProjectTheme {
-  id: Exclude<ProjectCategory, 'all'>
-  code: string
-  title: string
-  subtitle: string
-}
-
-export interface StackGroup {
-  number: string
-  title: string
-  focus: string
-  items: { name: string; note: string }[]
 }
 
 export interface SkillItem {
@@ -162,103 +145,6 @@ export const PROJECT_FILTERS: { id: ProjectCategory; label: string }[] = [
   { id: 'security', label: 'Security & Python' }
 ]
 
-export const PROJECT_THEMES: ProjectTheme[] = [
-  {
-    id: 'web',
-    code: '01 · Web Systems',
-    title: 'Web & TypeScript Applications',
-    subtitle: 'Responsive React interfaces engineered for clinic queues and structured language study.'
-  },
-  {
-    id: 'vision',
-    code: '02 · Perception',
-    title: 'Computer Vision & Real-Time AI',
-    subtitle: 'Low-latency OpenCV and MediaPipe pipelines for ocular tracking and 468-point facial geometry.'
-  },
-  {
-    id: 'security',
-    code: '03 · Inspection',
-    title: 'Security & Fingerprinting Tools',
-    subtitle: 'Evidence-backed HTTP, TLS, and technology stack auditing utilities in Python.'
-  }
-]
-
-export const STACK_GROUPS: StackGroup[] = SKILL_CATEGORIES.map((category, idx) => ({
-  number: `0${idx + 1}`,
-  title: category.title,
-  focus: category.subtitle,
-  items: category.items.map(({ name, note }) => ({ name, note }))
-}))
-
-export const HERO_BOOKS: EliasBook[] = [
-  {
-    label: 'Featured Case Study · 01',
-    title: 'Clinic Token',
-    coverLines: ['Clinic', 'Token'],
-    topics: ['React', 'TypeScript', 'Live Queues'],
-    art: 'sunrise',
-    colors: { cover: '#e8e0d5', type: '#171412', spine: '#ff4829' },
-    chapter: 'Build 01',
-    chapterTitle: 'Queue Clarity',
-    text: 'Specialist discovery, instant slot booking, and live waiting-room token tracking shipped cleanly in React and TypeScript.'
-  },
-  {
-    label: 'Featured Case Study · 02',
-    title: 'DriveGuard AI',
-    coverLines: ['Drive', 'Guard'],
-    topics: ['OpenCV', 'MediaPipe', 'Safety HUD'],
-    art: 'lamp',
-    colors: { cover: '#232830', type: '#f6f4f0', spine: '#ff4829' },
-    chapter: 'Build 02',
-    chapterTitle: 'Ocular Telemetry',
-    text: 'Continuous eye closure analysis and calibrated blink-duration windows designed to detect fatigue onset early.'
-  },
-  {
-    label: 'Featured Case Study · 03',
-    title: 'Stackscope',
-    coverLines: ['Stack', 'scope'],
-    topics: ['Python', '83 Rules', 'TLS Audit'],
-    art: 'path',
-    colors: { cover: '#dfe4de', type: '#171412', spine: '#171412' },
-    chapter: 'Build 03',
-    chapterTitle: 'Evidence First',
-    text: 'Inspects HTTP headers, TLS handshake properties, and DOM markers to produce auditable JSON technology reports.'
-  },
-  {
-    label: 'Featured Case Study · 04',
-    title: 'Face Mesh Pro',
-    coverLines: ['Face', 'Mesh'],
-    topics: ['468 Points', 'EAR / MAR', 'Canvas'],
-    art: 'days',
-    colors: { cover: '#efe5dc', type: '#171412', spine: '#ff4829' },
-    chapter: 'Build 04',
-    chapterTitle: 'Client Inference',
-    text: 'Real-time 3D facial landmark tracking, blink detection, and head-pose estimation running directly in the browser.'
-  }
-]
-
-export const HERO_LETTER: EliasLetter = {
-  eyebrow: 'Studio Note · Multan',
-  greeting: 'Hello visitor,',
-  stamp: 'Verified',
-  postmark: 'MULTAN',
-  seal: 'FA',
-  sealing: 'Sealing the note…',
-  counter: 'Note',
-  messages: [
-    'Every interface should feel fast, legible, and calm on any screen.',
-    'From clinic queues to 468-point facial telemetry, I build software meant to be used daily.',
-    'If you are shipping an ambitious product or tool, I would love to collaborate.'
-  ]
-}
-
-export const HERO_SOCIAL_LINKS: EliasSocialLink[] = [
-  { label: 'GitHub', href: PROFILE.githubUrl },
-  { label: 'LinkedIn', href: PROFILE.linkedinUrl },
-  { label: 'Instagram', href: PROFILE.instagramUrl },
-  { label: 'ORCID', href: PROFILE.orcidUrl }
-]
-
 export const PROJECTS: PortfolioProject[] = [
   {
     id: 'clinic-token',
@@ -269,7 +155,6 @@ export const PROJECTS: PortfolioProject[] = [
     categoryLabel: 'Web & TypeScript',
     year: '2026',
     language: 'TypeScript',
-    accentBg: '#e8e2d8',
     coverImage: '/src/assets/images/clinic_token_showcase_1796302048639.jpg',
     coverAlt:
       'Clinic Token laptop and mobile appointment booking interface showing specialist discovery and live queue position',
@@ -295,7 +180,6 @@ export const PROJECTS: PortfolioProject[] = [
     categoryLabel: 'Web & TypeScript',
     year: '2026',
     language: 'TypeScript',
-    accentBg: '#e4e7df',
     coverImage: '/src/assets/images/german_learner_scene_1796302531954.jpg',
     coverAlt:
       'Study desk showcasing German A1 to B1 grammar reference, flashcards, and structured learning curriculum',
@@ -321,7 +205,6 @@ export const PROJECTS: PortfolioProject[] = [
     categoryLabel: 'Computer Vision & AI',
     year: '2026',
     language: 'Python',
-    accentBg: '#1c222a',
     coverImage: '/src/assets/images/driveguard_ai_scene_1796302532574.jpg',
     coverAlt:
       'Driver cockpit view with transparent windshield HUD projecting eye-tracking reticle and blink waveform',
@@ -346,7 +229,6 @@ export const PROJECTS: PortfolioProject[] = [
     categoryLabel: 'Security & Python',
     year: '2026',
     language: 'Python',
-    accentBg: '#17191e',
     coverImage: '/src/assets/images/stackscope_scene_1796302534276.jpg',
     coverAlt:
       'Translucent obsidian network layers intersected by optical laser inspection beams representing web stack fingerprinting',
@@ -371,7 +253,6 @@ export const PROJECTS: PortfolioProject[] = [
     categoryLabel: 'Computer Vision & AI',
     year: '2026',
     language: 'JavaScript',
-    accentBg: '#201e26',
     coverImage: '/src/assets/images/face_mesh_scene_1796302534368.jpg',
     coverAlt:
       'Matte graphite bust transitioning into a 468-point glowing polygonal facial mesh with gaze orientation rings',
