@@ -3,7 +3,8 @@ import type { FormEvent } from 'react'
 import type { User } from 'firebase/auth'
 import { ArrowUpRightIcon, CheckIcon, CopyIcon, LogOutIcon, MailIcon, SendIcon, XIcon } from 'lucide-react'
 import { PROFILE } from '@/src/data/portfolio'
-import { getAccessToken, googleSignIn, initAuth, logout, sendGmailMessage } from '@/src/lib/gmailAuth'
+
+const loadGmailAuth = () => import('@/src/lib/gmailAuth')
 
 type SubmitStep = 'compose' | 'confirm' | 'sending' | 'sent' | 'error'
 
@@ -65,20 +66,31 @@ export function ContactFooter() {
   const [statusNote, setStatusNote] = useState('')
 
   useEffect(() => {
-    const unsubscribe = initAuth(
-      (user, token) => {
-        setAuthUser(user)
-        setAccessToken(token)
-        setNeedsAuth(false)
-      },
-      user => {
-        setAuthUser(user)
-        setAccessToken(null)
-        setNeedsAuth(true)
-      }
-    )
-    return () => unsubscribe()
-  }, [])
+    if (!composerOpen) return
+    let active = true
+    let unsubscribe: (() => void) | undefined
+
+    loadGmailAuth().then(({ initAuth }) => {
+      if (!active) return
+      unsubscribe = initAuth(
+        (user, token) => {
+          setAuthUser(user)
+          setAccessToken(token)
+          setNeedsAuth(false)
+        },
+        user => {
+          setAuthUser(user)
+          setAccessToken(null)
+          setNeedsAuth(true)
+        }
+      )
+    })
+
+    return () => {
+      active = false
+      unsubscribe?.()
+    }
+  }, [composerOpen])
 
   useEffect(() => {
     if (!composerOpen) return
@@ -111,6 +123,7 @@ export function ContactFooter() {
     setIsLoggingIn(true)
     setStatusNote('')
     try {
+      const { googleSignIn } = await loadGmailAuth()
       const result = await googleSignIn()
       setAuthUser(result.user)
       setAccessToken(result.accessToken)
@@ -135,6 +148,7 @@ export function ContactFooter() {
   }
 
   const handleLogout = async () => {
+    const { logout } = await loadGmailAuth()
     await logout()
     setAuthUser(null)
     setAccessToken(null)
@@ -173,8 +187,9 @@ export function ContactFooter() {
     }
   }
 
-  const handlePrepareConfirm = (event: FormEvent<HTMLFormElement>) => {
+  const handlePrepareConfirm = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    const { getAccessToken } = await loadGmailAuth()
     const token = accessToken || getAccessToken()
     if (!authUser?.email || !token || needsAuth) {
       setStep('error')
@@ -191,6 +206,7 @@ export function ContactFooter() {
   }
 
   const handleConfirmedSend = async () => {
+    const { getAccessToken, sendGmailMessage } = await loadGmailAuth()
     const token = accessToken || getAccessToken()
     if (!authUser?.email || !token) {
       setNeedsAuth(true)

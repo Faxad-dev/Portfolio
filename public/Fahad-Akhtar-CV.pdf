@@ -1,0 +1,70 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2022 >>
+stream
+BT
+/F1 11 Tf
+48 750 Td
+14 TL
+(FAHAD AKHTAR \(Faxad-dev\)) Tj
+T* (Computer Science Undergraduate | Full-Stack & Computer Vision Developer) Tj
+T* (Location: Multan, Pakistan | Email: faadaali.98@gmail.com) Tj
+T* (GitHub: https://github.com/Faxad-dev | LinkedIn: linkedin.com/in/fahad-ali-82a2043bb) Tj
+T* (------------------------------------------------------------------------) Tj
+T* (EDUCATION) Tj
+T* (BS Computer Science - NFC Institute of Engineering and Technology, Multan) Tj
+T* () Tj
+T* (TECHNICAL SKILLS) Tj
+T* (- Frontend: React, TypeScript, JavaScript, Tailwind CSS, Vite, HTML5, CSS3) Tj
+T* (- Backend & Systems: Node.js, Express, Python, C / C++, Java, Assembly) Tj
+T* (- Computer Vision & AI: OpenCV, MediaPipe Face Mesh \(468 landmarks\), Canvas API) Tj
+T* (- Security & Tooling: TLS Inspection, HTTP Auditing, Git, GitHub, Vercel) Tj
+T* () Tj
+T* (SELECTED PROJECTS) Tj
+T* (1. Clinic Token \(React, TypeScript, Tailwind CSS, Vercel\)) Tj
+T* (   Healthcare appointment booking with specialist search & live queue tokens.) Tj
+T* (   Live: https://appoint-mentor.vercel.app | github.com/Faxad-dev/Clinic-Token) Tj
+T* () Tj
+T* (2. German Learner \(React, TypeScript, Vite, CEFR A1-B1\)) Tj
+T* (   Structured German grammar, vocabulary & exam prep across CEFR A1-B1.) Tj
+T* (   Live: https://german-learner-theta.vercel.app | github.com/Faxad-dev/German-Learner) Tj
+T* () Tj
+T* (3. DriveGuard AI \(Python, OpenCV, MediaPipe\)) Tj
+T* (   Real-time driver drowsiness detection with eye tracking, HUD & voice alerts.) Tj
+T* (   GitHub: github.com/Faxad-dev/DriveGuard-AI) Tj
+T* () Tj
+T* (4. Stackscope \(Python, Tkinter, TLS Inspection, JSON\)) Tj
+T* (   Web technology fingerprinter with 83 signatures & security header checks.) Tj
+T* (   GitHub: github.com/Faxad-dev/Stackscope-web-fingerprinter) Tj
+T* () Tj
+T* (5. Face Mesh Pro \(JavaScript, MediaPipe Face Mesh, Canvas API\)) Tj
+T* (   Browser-based facial analysis with EAR blink, MAR, gaze & head pose.) Tj
+T* (   GitHub: github.com/Faxad-dev/Face-Mesh-) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000002315 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2385
+%%EOF

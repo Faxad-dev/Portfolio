@@ -1,10 +1,19 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import Elias from '@/components/ui/elias-author-hero'
-import { AboutSection } from '@/src/components/AboutSection'
-import { ContactFooter } from '@/src/components/ContactFooter'
-import { ProjectsSection } from '@/src/components/ProjectsSection'
-import { StackSection } from '@/src/components/StackSection'
 import { HERO_BOOKS, HERO_LETTER, HERO_SOCIAL_LINKS, PROFILE } from '@/src/data/portfolio'
+
+const ProjectsSection = lazy(() =>
+  import('@/src/components/ProjectsSection').then(m => ({ default: m.ProjectsSection }))
+)
+const AboutSection = lazy(() =>
+  import('@/src/components/AboutSection').then(m => ({ default: m.AboutSection }))
+)
+const StackSection = lazy(() =>
+  import('@/src/components/StackSection').then(m => ({ default: m.StackSection }))
+)
+const ContactFooter = lazy(() =>
+  import('@/src/components/ContactFooter').then(m => ({ default: m.ContactFooter }))
+)
 
 const isCapture = () => typeof window !== 'undefined' && /[?&]capture=1/.test(window.location.search)
 
@@ -14,7 +23,13 @@ export default function App() {
   return (
     <div className='min-h-screen bg-[#f6f4f0] text-[#171412]'>
       <Elias
+        skipSplash
         reducedMotion={capture ? true : undefined}
+        motion={{
+          delays: { nav: 0, first: 0.02, last: 0.06, portrait: 0, book: 0.08, pad: 0.1, intro: 0.06, socials: 0.14 },
+          letterStagger: 0.028,
+          spotlight: { radius: 145, readyAfter: 0.45 }
+        }}
         brand={{ name: 'Faxad', href: '#top' }}
         navLinks={{
           left: [
@@ -36,9 +51,9 @@ export default function App() {
             'Computer Science undergraduate in Multan building practical web apps, computer vision tools, and AI-powered software.'
         }}
         portrait={{
-          src: '/assets/fahad-cutout.png',
-          width: 1072,
-          height: 1336,
+          src: '/assets/fahad-cutout.webp',
+          width: 900,
+          height: 1122,
           alt: 'Fahad Akhtar in a dark coat and black turtleneck, looking up and away'
         }}
         books={HERO_BOOKS}
@@ -47,10 +62,12 @@ export default function App() {
         socialLinks={HERO_SOCIAL_LINKS}
       />
 
-      <ProjectsSection />
-      <AboutSection />
-      <StackSection />
-      <ContactFooter />
+      <Suspense fallback={null}>
+        <ProjectsSection />
+        <AboutSection />
+        <StackSection />
+        <ContactFooter />
+      </Suspense>
     </div>
   )
 }

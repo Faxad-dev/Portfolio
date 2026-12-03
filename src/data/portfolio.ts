@@ -1,4 +1,4 @@
-import type { EliasBook, EliasProps } from '@/components/ui/elias-author-hero'
+import type { EliasBook, EliasLetter, EliasSocialLink } from '@/components/ui/elias-author-hero'
 
 export type ProjectCategory = 'all' | 'web' | 'vision' | 'security'
 
@@ -11,18 +11,22 @@ export interface PortfolioProject {
   categoryLabel: string
   year: string
   language: string
+  accentBg: string
+  coverImage: string
+  coverAlt: string
   stack: string[]
   summary: string
   architecture: string
   highlights: string[]
   githubUrl: string
   liveUrl?: string
-  accentBg: string
-  accentInk: string
-  accentHighlight: string
-  bookArt: EliasBook['art']
-  coverImage?: string
-  coverAlt?: string
+}
+
+export interface ProjectTheme {
+  id: Exclude<ProjectCategory, 'all'>
+  code: string
+  title: string
+  subtitle: string
 }
 
 export interface StackGroup {
@@ -32,95 +36,228 @@ export interface StackGroup {
   items: { name: string; note: string }[]
 }
 
+export interface SkillItem {
+  name: string
+  level: number
+  note: string
+}
+
+export interface SkillCategory {
+  id: 'frontend' | 'backend' | 'vision' | 'tools'
+  title: string
+  subtitle: string
+  items: SkillItem[]
+}
+
+export interface ProfileStat {
+  value: string
+  label: string
+  detail: string
+}
+
 export const PROFILE = {
   firstName: 'Fahad',
   lastName: 'Akhtar',
   fullName: 'Fahad Akhtar',
   handle: 'Faxad-dev',
+  roleHeadline: 'Full-Stack & Computer Vision Developer',
+  roles: [
+    'Full-Stack Web Developer',
+    'Computer Vision Engineer',
+    'Security Tooling Builder',
+    'CS Undergraduate · NFC IET'
+  ],
+  tagline:
+    'Building responsive TypeScript applications, real-time facial landmark vision pipelines, and evidence-based security utilities.',
   location: 'Multan, Pakistan',
   university: 'NFC Institute of Engineering and Technology',
   degree: 'BS Computer Science',
   email: 'faadaali.98@gmail.com',
   avatarUrl: '/assets/fahad-avatar.jpg',
+  cvUrl: '/Fahad-Akhtar-CV.pdf',
   githubUrl: 'https://github.com/Faxad-dev',
   linkedinUrl: 'https://www.linkedin.com/in/fahad-ali-82a2043bb/',
   instagramUrl: 'https://www.instagram.com/fz_0.0/',
   orcidUrl: 'https://orcid.org/0009-0003-8349-7787',
   bioLead:
-    'Computer Science undergraduate at NFC Institute of Engineering and Technology in Multan, building interactive web software, real-time computer vision tools, and practical security utilities.',
+    'I am a Computer Science undergraduate at NFC Institute of Engineering and Technology in Multan focused on shipping clean, reliable software across web interfaces, computer vision, and applied security.',
   bioBody:
-    'My work spans TypeScript frontends designed for clarity under daily use, browser and desktop computer vision pipelines powered by MediaPipe and OpenCV, and deterministic Python fingerprinting software. Alongside web engineering, I study low-level foundations in C, C++, Java, and Assembly to understand how high-level abstractions map onto real machines.'
+    'My recent work pairs responsive React and TypeScript web applications with low-latency computer vision tools using OpenCV and MediaPipe, plus deterministic Python fingerprinting utilities. Grounded in C, C++, Java, and Assembly coursework, I care deeply about readable systems, fast client performance, and honest engineering.'
 }
 
-export const HERO_SOCIAL_LINKS: NonNullable<EliasProps['socialLinks']> = [
+export const QUICK_STATS: ProfileStat[] = [
+  {
+    value: '05',
+    label: 'Featured Builds',
+    detail: 'Web apps, vision pipelines & security tools'
+  },
+  {
+    value: '83',
+    label: 'Stack Signatures',
+    detail: 'Curated web fingerprinting rules in Stackscope'
+  },
+  {
+    value: '468',
+    label: 'Facial Landmarks',
+    detail: 'Real-time EAR/MAR geometry tracked in browser'
+  },
+  {
+    value: '04',
+    label: 'Core Disciplines',
+    detail: 'Frontend, Backend, Vision AI & Security Audits'
+  }
+]
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    id: 'frontend',
+    title: 'Frontend',
+    subtitle: 'Responsive interfaces, type-safe state & motion',
+    items: [
+      { name: 'React & TypeScript', level: 92, note: 'Modular SPAs & typed state architecture' },
+      { name: 'JavaScript (ES2024+)', level: 90, note: 'Async flows, DOM & HTML5 Canvas telemetry' },
+      { name: 'Tailwind CSS', level: 92, note: 'Design systems & mobile-first grids' },
+      { name: 'Vite & Motion', level: 86, note: 'Fast builds & reduced-motion choreography' }
+    ]
+  },
+  {
+    id: 'backend',
+    title: 'Backend & Systems',
+    subtitle: 'Server APIs, SMTP mailers & systems foundations',
+    items: [
+      { name: 'Node.js & Express', level: 85, note: 'REST routes, rate limiting & Nodemailer SMTP' },
+      { name: 'Python', level: 90, note: 'Desktop GUIs, automation & inspection tooling' },
+      { name: 'C / C++', level: 82, note: 'Data structures, algorithms & memory control' },
+      { name: 'Java & Assembly', level: 78, note: 'OOP design & low-level architecture study' }
+    ]
+  },
+  {
+    id: 'vision',
+    title: 'Database, Vision & AI',
+    subtitle: 'Real-time perception & structured persistence',
+    items: [
+      { name: 'MediaPipe Face Mesh', level: 89, note: 'Blink (EAR), mouth (MAR) & head-pose tracking' },
+      { name: 'OpenCV', level: 87, note: 'Frame analysis, driver HUD & fatigue alerts' },
+      { name: 'SQL & Relational Data', level: 80, note: 'Schema modeling & transactional workflows' },
+      { name: 'JSON & State Stores', level: 88, note: 'Auditable diagnostic exports & report formats' }
+    ]
+  },
+  {
+    id: 'tools',
+    title: 'Tools & Delivery',
+    subtitle: 'Security checks, version control & cloud deploys',
+    items: [
+      { name: 'Git & GitHub', level: 90, note: 'Branching, releases & clean commit history' },
+      { name: 'Vercel Serverless', level: 88, note: 'Zero-downtime edge & /api functions' },
+      { name: 'TLS & HTTP Audits', level: 84, note: 'Header inspection & stack verification' },
+      { name: 'Tkinter & VS Code', level: 85, note: 'Desktop utility packaging & daily workflow' }
+    ]
+  }
+]
+
+export const PROJECT_FILTERS: { id: ProjectCategory; label: string }[] = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'web', label: 'Web & TypeScript' },
+  { id: 'vision', label: 'Computer Vision & AI' },
+  { id: 'security', label: 'Security & Python' }
+]
+
+export const PROJECT_THEMES: ProjectTheme[] = [
+  {
+    id: 'web',
+    code: '01 · Web Systems',
+    title: 'Web & TypeScript Applications',
+    subtitle: 'Responsive React interfaces engineered for clinic queues and structured language study.'
+  },
+  {
+    id: 'vision',
+    code: '02 · Perception',
+    title: 'Computer Vision & Real-Time AI',
+    subtitle: 'Low-latency OpenCV and MediaPipe pipelines for ocular tracking and 468-point facial geometry.'
+  },
+  {
+    id: 'security',
+    code: '03 · Inspection',
+    title: 'Security & Fingerprinting Tools',
+    subtitle: 'Evidence-backed HTTP, TLS, and technology stack auditing utilities in Python.'
+  }
+]
+
+export const STACK_GROUPS: StackGroup[] = SKILL_CATEGORIES.map((category, idx) => ({
+  number: `0${idx + 1}`,
+  title: category.title,
+  focus: category.subtitle,
+  items: category.items.map(({ name, note }) => ({ name, note }))
+}))
+
+export const HERO_BOOKS: EliasBook[] = [
+  {
+    label: 'Featured Case Study · 01',
+    title: 'Clinic Token',
+    coverLines: ['Clinic', 'Token'],
+    topics: ['React', 'TypeScript', 'Live Queues'],
+    art: 'sunrise',
+    colors: { cover: '#e8e0d5', type: '#171412', spine: '#ff4829' },
+    chapter: 'Build 01',
+    chapterTitle: 'Queue Clarity',
+    text: 'Specialist discovery, instant slot booking, and live waiting-room token tracking shipped cleanly in React and TypeScript.'
+  },
+  {
+    label: 'Featured Case Study · 02',
+    title: 'DriveGuard AI',
+    coverLines: ['Drive', 'Guard'],
+    topics: ['OpenCV', 'MediaPipe', 'Safety HUD'],
+    art: 'lamp',
+    colors: { cover: '#232830', type: '#f6f4f0', spine: '#ff4829' },
+    chapter: 'Build 02',
+    chapterTitle: 'Ocular Telemetry',
+    text: 'Continuous eye closure analysis and calibrated blink-duration windows designed to detect fatigue onset early.'
+  },
+  {
+    label: 'Featured Case Study · 03',
+    title: 'Stackscope',
+    coverLines: ['Stack', 'scope'],
+    topics: ['Python', '83 Rules', 'TLS Audit'],
+    art: 'path',
+    colors: { cover: '#dfe4de', type: '#171412', spine: '#171412' },
+    chapter: 'Build 03',
+    chapterTitle: 'Evidence First',
+    text: 'Inspects HTTP headers, TLS handshake properties, and DOM markers to produce auditable JSON technology reports.'
+  },
+  {
+    label: 'Featured Case Study · 04',
+    title: 'Face Mesh Pro',
+    coverLines: ['Face', 'Mesh'],
+    topics: ['468 Points', 'EAR / MAR', 'Canvas'],
+    art: 'days',
+    colors: { cover: '#efe5dc', type: '#171412', spine: '#ff4829' },
+    chapter: 'Build 04',
+    chapterTitle: 'Client Inference',
+    text: 'Real-time 3D facial landmark tracking, blink detection, and head-pose estimation running directly in the browser.'
+  }
+]
+
+export const HERO_LETTER: EliasLetter = {
+  eyebrow: 'Studio Note · Multan',
+  greeting: 'Hello visitor,',
+  stamp: 'Verified',
+  postmark: 'MULTAN',
+  seal: 'FA',
+  sealing: 'Sealing the note…',
+  counter: 'Note',
+  messages: [
+    'Every interface should feel fast, legible, and calm on any screen.',
+    'From clinic queues to 468-point facial telemetry, I build software meant to be used daily.',
+    'If you are shipping an ambitious product or tool, I would love to collaborate.'
+  ]
+}
+
+export const HERO_SOCIAL_LINKS: EliasSocialLink[] = [
   { label: 'GitHub', href: PROFILE.githubUrl },
   { label: 'LinkedIn', href: PROFILE.linkedinUrl },
   { label: 'Instagram', href: PROFILE.instagramUrl },
   { label: 'ORCID', href: PROFILE.orcidUrl }
 ]
-
-export const HERO_BOOKS: EliasBook[] = [
-  {
-    label: 'Featured App',
-    title: 'Clinic Token',
-    coverLines: ['Clinic', 'Token', 'Queue'],
-    topics: ['React', 'TypeScript', 'Queues'],
-    art: 'sunrise',
-    colors: { cover: '#f8dccb', type: '#171412', spine: '#ff9f80' },
-    chapter: 'Case 01',
-    chapterTitle: 'Live queue flow',
-    text: 'Specialist discovery across clinic departments paired with deterministic token issuance and live waiting-room position tracking.'
-  },
-  {
-    label: 'Language Platform',
-    title: 'German Learner',
-    coverLines: ['German', 'Learner', 'A1 - B1'],
-    topics: ['CEFR', 'Vite', 'TypeScript'],
-    art: 'lamp',
-    colors: { cover: '#d3e3d2', type: '#171412', spine: '#8fb59a' },
-    chapter: 'Case 02',
-    chapterTitle: 'Structured practice',
-    text: 'CEFR A1 through B1 curriculum built around focused grammar units, rapid vocabulary revision, and exam-style readiness drills.'
-  },
-  {
-    label: 'Computer Vision',
-    title: 'DriveGuard AI',
-    coverLines: ['Drive', 'Guard', 'Vision'],
-    topics: ['Python', 'OpenCV', 'MediaPipe'],
-    art: 'path',
-    colors: { cover: '#e2daf0', type: '#171412', spine: '#b4a6d8' },
-    chapter: 'Case 03',
-    chapterTitle: 'Fatigue HUD telemetry',
-    text: 'Real-time eye tracking and multi-stage drowsiness escalation combining facial landmark geometry with immediate voice warnings.'
-  },
-  {
-    label: 'Security Tooling',
-    title: 'Stackscope',
-    coverLines: ['Stack', 'Scope', 'Fingerprinter'],
-    topics: ['Python', 'TLS', '83 Signatures'],
-    art: 'days',
-    colors: { cover: '#d3e6f1', type: '#171412', spine: '#a3c8de' },
-    chapter: 'Case 04',
-    chapterTitle: 'Evidence over guesswork',
-    text: 'Desktop web technology fingerprinter inspecting TLS posture, security headers, and 83 technology signatures into clean JSON reports.'
-  }
-]
-
-export const HERO_LETTER: NonNullable<EliasProps['letter']> = {
-  eyebrow: 'Engineering Notes · Multan',
-  greeting: 'Dear builder,',
-  stamp: 'Ship & log',
-  postmark: 'Faxad-dev',
-  seal: 'F',
-  sealing: 'Queued for release',
-  counter: 'Note',
-  messages: [
-    'Ship software people can actually use: clear queues for clinics, honest tools for students.',
-    'Keep computer vision fast enough for the browser and calm enough for a driver HUD.',
-    'Read the headers, inspect the TLS chain, and back every detection claim with evidence.',
-    'Write clean TypeScript on top while staying grounded in C, Assembly, and systems craft.'
-  ]
-}
 
 export const PROJECTS: PortfolioProject[] = [
   {
@@ -132,24 +269,22 @@ export const PROJECTS: PortfolioProject[] = [
     categoryLabel: 'Web & TypeScript',
     year: '2026',
     language: 'TypeScript',
+    accentBg: '#e8e2d8',
     coverImage: '/src/assets/images/clinic_token_showcase_1796302048639.jpg',
-    coverAlt: 'Clinic Token laptop and mobile appointment booking interface showing Your Health Our Priority and Live Queue position #12',
+    coverAlt:
+      'Clinic Token laptop and mobile appointment booking interface showing specialist discovery and live queue position',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
     summary:
-      'Healthcare appointment booking system with specialist discovery across departments, token-based queues, and live queue position tracking.',
+      'Healthcare appointment booking platform with specialist discovery across departments, token-based queues, and live waiting-room position tracking.',
     architecture:
-      'Built to reduce clinic waiting-room uncertainty by connecting department search, slot reservation, and transparent token progression in one responsive interface.',
+      'Designed to remove clinic waiting-room guesswork by connecting department search, instant slot reservation, and transparent token progression in one mobile-first web app.',
     highlights: [
       'Department-indexed specialist browsing with instant specialty filtering',
       'Automated token assignment with real-time queue position feedback',
-      'Clean mobile-first booking flow deployed live on Vercel'
+      'Clean responsive booking experience deployed live on Vercel'
     ],
     githubUrl: 'https://github.com/Faxad-dev/Clinic-Token',
-    liveUrl: 'https://appoint-mentor.vercel.app',
-    accentBg: '#f8dccb',
-    accentInk: '#171412',
-    accentHighlight: '#ff9f80',
-    bookArt: 'sunrise'
+    liveUrl: 'https://appoint-mentor.vercel.app'
   },
   {
     id: 'german-learner',
@@ -160,24 +295,22 @@ export const PROJECTS: PortfolioProject[] = [
     categoryLabel: 'Web & TypeScript',
     year: '2026',
     language: 'TypeScript',
+    accentBg: '#e4e7df',
     coverImage: '/src/assets/images/german_learner_scene_1796302531954.jpg',
-    coverAlt: 'Sunlit European study table with linen-bound German A1-B1 grammar book, vermilion ribbon bookmark, fountain pen, and conjugation flashcards',
+    coverAlt:
+      'Study desk showcasing German A1 to B1 grammar reference, flashcards, and structured learning curriculum',
     stack: ['React', 'TypeScript', 'Vite', 'CEFR A1–B1'],
     summary:
-      'Modern German learning web app covering CEFR A1–B1 through structured lessons, interactive grammar, vocabulary revision, and exam practice.',
+      'Interactive German language learning web application covering CEFR A1–B1 through structured grammar lessons, vocabulary drills, and exam readiness practice.',
     architecture:
-      'Organizes foundational German into progressive CEFR levels so learners move cleanly from core articles and cases to full exam readiness.',
+      'Organizes foundational German into progressive CEFR levels so students advance cleanly from core articles and cases to confident exam preparation.',
     highlights: [
       'Structured CEFR A1, A2, and B1 progression tracks',
       'Interactive grammar breakdowns paired with active vocabulary recall',
-      'Exam practice modules engineered for fast browser study sessions'
+      'Fast browser study drills engineered for daily revision'
     ],
     githubUrl: 'https://github.com/Faxad-dev/German-Learner',
-    liveUrl: 'https://german-learner-theta.vercel.app',
-    accentBg: '#d3e3d2',
-    accentInk: '#171412',
-    accentHighlight: '#8fb59a',
-    bookArt: 'lamp'
+    liveUrl: 'https://german-learner-theta.vercel.app'
   },
   {
     id: 'driveguard-ai',
@@ -188,23 +321,21 @@ export const PROJECTS: PortfolioProject[] = [
     categoryLabel: 'Computer Vision & AI',
     year: '2026',
     language: 'Python',
+    accentBg: '#1c222a',
     coverImage: '/src/assets/images/driveguard_ai_scene_1796302532574.jpg',
-    coverAlt: 'Nighttime driver cockpit view with a transparent windshield HUD projecting eye-tracking reticle, ocular blink waveform, and alertness gauge',
+    coverAlt:
+      'Driver cockpit view with transparent windshield HUD projecting eye-tracking reticle and blink waveform',
     stack: ['Python', 'OpenCV', 'MediaPipe', 'Voice Alerts'],
     summary:
-      'Intelligent driver drowsiness detection system featuring real-time eye tracking, multi-stage fatigue warnings, voice alerts, and a futuristic HUD interface.',
+      'Real-time driver drowsiness detection system featuring ocular landmark tracking, multi-stage fatigue escalation, spoken voice alerts, and a telemetry HUD.',
     architecture:
-      'Combines continuous facial landmark tracking with thresholded blink-duration windows to separate normal blinking from early fatigue onset.',
+      'Combines continuous facial landmark geometry with calibrated blink-duration windows to distinguish natural blinks from early drowsiness onset.',
     highlights: [
-      'Real-time ocular landmark tracking and closure duration measurement',
-      'Graduated multi-stage fatigue escalation with spoken alerts',
-      'High-contrast HUD overlay reporting live alertness telemetry'
+      'Real-time eye closure duration and blink-rate monitoring',
+      'Graduated multi-stage fatigue warnings with spoken audio alerts',
+      'High-contrast HUD overlay displaying live driver alertness telemetry'
     ],
-    githubUrl: 'https://github.com/Faxad-dev/DriveGuard-AI',
-    accentBg: '#e2daf0',
-    accentInk: '#171412',
-    accentHighlight: '#b4a6d8',
-    bookArt: 'path'
+    githubUrl: 'https://github.com/Faxad-dev/DriveGuard-AI'
   },
   {
     id: 'stackscope',
@@ -215,23 +346,21 @@ export const PROJECTS: PortfolioProject[] = [
     categoryLabel: 'Security & Python',
     year: '2026',
     language: 'Python',
+    accentBg: '#17191e',
     coverImage: '/src/assets/images/stackscope_scene_1796302534276.jpg',
-    coverAlt: 'Sculptural translucent obsidian and quartz network strata intersected by steel-blue and vermilion optical laser inspection beams',
+    coverAlt:
+      'Translucent obsidian network layers intersected by optical laser inspection beams representing web stack fingerprinting',
     stack: ['Python', 'Tkinter', 'TLS Inspection', 'JSON Reports'],
     summary:
-      'Python-based web technology fingerprinting tool featuring a Tkinter GUI, 83 technology signatures, evidence-based detection, TLS inspection, security configuration checks, and JSON reporting.',
+      'Python web technology fingerprinter with a Tkinter desktop GUI, 83 curated technology signatures, TLS certificate checks, security header audits, and JSON export.',
     architecture:
-      'Inspects live HTTP responses, headers, TLS handshake metadata, and DOM signatures to produce auditable, evidence-backed stack inventories.',
+      'Inspects live HTTP response headers, TLS handshake properties, and DOM markers to generate evidence-backed technology inventories without guesswork.',
     highlights: [
-      '83 curated technology signatures with traceable detection evidence',
-      'Integrated TLS inspection and web security configuration checks',
+      '83 technology signatures backed by traceable detection evidence',
+      'Integrated TLS inspection and security configuration checks',
       'Desktop Tkinter GUI with one-click structured JSON report export'
     ],
-    githubUrl: 'https://github.com/Faxad-dev/Stackscope-web-fingerprinter',
-    accentBg: '#d3e6f1',
-    accentInk: '#171412',
-    accentHighlight: '#a3c8de',
-    bookArt: 'days'
+    githubUrl: 'https://github.com/Faxad-dev/Stackscope-web-fingerprinter'
   },
   {
     id: 'face-mesh-pro',
@@ -242,107 +371,20 @@ export const PROJECTS: PortfolioProject[] = [
     categoryLabel: 'Computer Vision & AI',
     year: '2026',
     language: 'JavaScript',
+    accentBg: '#201e26',
     coverImage: '/src/assets/images/face_mesh_scene_1796302534368.jpg',
-    coverAlt: 'Sculpted matte-graphite head bust transitioning into a 468-point glowing vermilion polygonal wireframe mesh with gaze and orientation rings',
+    coverAlt:
+      'Matte graphite bust transitioning into a 468-point glowing polygonal facial mesh with gaze orientation rings',
     stack: ['JavaScript', 'MediaPipe Face Mesh', 'Canvas API', 'EAR / MAR'],
     summary:
-      'Browser-based real-time face analysis dashboard using MediaPipe Face Mesh and JavaScript, with blink detection (EAR), mouth-open detection (MAR), gaze and head-pose estimation, and multiple visualization modes.',
+      'Browser-based real-time facial analysis dashboard powered by MediaPipe Face Mesh and JavaScript, featuring EAR blink detection, MAR tracking, gaze, and head pose.',
     architecture:
-      'Runs 3D facial landmark inference directly inside the browser client without server round-trips, rendering live geometric diagnostics on HTML5 Canvas.',
+      'Executes 468-point 3D facial landmark inference directly inside the browser client with zero server round-trips, rendering telemetry on HTML5 Canvas.',
     highlights: [
-      'Eye Aspect Ratio (EAR) blink counter and Mouth Aspect Ratio (MAR) tracking',
+      'Eye Aspect Ratio (EAR) blink detection & Mouth Aspect Ratio (MAR) tracking',
       'Real-time gaze vector and head-pose orientation estimation',
-      'Switchable Canvas mesh and wireframe telemetry visualization modes'
+      'Multiple switchable Canvas mesh and wireframe telemetry visualization modes'
     ],
-    githubUrl: 'https://github.com/Faxad-dev/Face-Mesh-',
-    accentBg: '#efe9df',
-    accentInk: '#171412',
-    accentHighlight: '#ff4829',
-    bookArt: 'path'
-  }
-]
-
-export interface ProjectTheme {
-  id: Exclude<ProjectCategory, 'all'>
-  code: string
-  title: string
-  subtitle: string
-}
-
-export const PROJECT_THEMES: ProjectTheme[] = [
-  {
-    id: 'web',
-    code: 'Theme 01',
-    title: 'Web Platforms & Interactive Apps',
-    subtitle: 'Responsive React and TypeScript systems engineered for clinics, queues, and structured language learning.'
-  },
-  {
-    id: 'vision',
-    code: 'Theme 02',
-    title: 'Computer Vision & Real-Time AI',
-    subtitle: 'Low-latency facial landmark pipelines in OpenCV, MediaPipe, and HTML5 Canvas for safety and telemetry.'
-  },
-  {
-    id: 'security',
-    code: 'Theme 03',
-    title: 'Security & Systems Tooling',
-    subtitle: 'Evidence-driven web stack fingerprinting, TLS inspection, and structured auditing utilities in Python.'
-  }
-]
-
-export const PROJECT_FILTERS: { id: ProjectCategory; label: string }[] = [
-  { id: 'all', label: 'All Works' },
-  { id: 'web', label: 'Web & TypeScript' },
-  { id: 'vision', label: 'Computer Vision & AI' },
-  { id: 'security', label: 'Security & Python' }
-]
-
-export const STACK_GROUPS: StackGroup[] = [
-  {
-    number: '01',
-    title: 'Core Languages',
-    focus: 'From high-level application design down to memory-aware systems.',
-    items: [
-      { name: 'Python', note: 'Vision pipelines, Tkinter GUIs, security inspection' },
-      { name: 'TypeScript', note: 'Type-safe React applications & domain state' },
-      { name: 'JavaScript', note: 'Real-time Canvas rendering & browser APIs' },
-      { name: 'C / C++', note: 'Data structures, algorithms & systems programming' },
-      { name: 'Java', note: 'Object-oriented architecture & coursework' },
-      { name: 'Assembly', note: 'Low-level instruction sets & registers' }
-    ]
-  },
-  {
-    number: '02',
-    title: 'Frontend Systems',
-    focus: 'Editorial clarity, responsive layout grids, and crisp motion.',
-    items: [
-      { name: 'React', note: 'Component architecture & interactive state flows' },
-      { name: 'Tailwind CSS', note: 'Precision design tokens & responsive grids' },
-      { name: 'Vite', note: 'Fast module bundling & production builds' },
-      { name: 'HTML5 & CSS3', note: 'Semantic structure, Canvas & container queries' },
-      { name: 'jQuery', note: 'DOM manipulation & legacy compatibility' }
-    ]
-  },
-  {
-    number: '03',
-    title: 'Computer Vision & AI',
-    focus: 'Low-latency perception running locally on desktop and browser.',
-    items: [
-      { name: 'MediaPipe Face Mesh', note: '468-point facial landmark geometry' },
-      { name: 'OpenCV', note: 'Frame capture, HUD rendering & EAR analysis' },
-      { name: 'Canvas API', note: 'Live wireframe, gaze & telemetry overlays' },
-      { name: 'AI Workflows', note: 'Rapid prototyping & automated testing loops' }
-    ]
-  },
-  {
-    number: '04',
-    title: 'Tooling & Delivery',
-    focus: 'Versioned, inspected, and shipped cleanly to production.',
-    items: [
-      { name: 'Git & GitHub', note: 'Repository history, documentation & releases' },
-      { name: 'Vercel', note: 'Zero-downtime frontend deployment' },
-      { name: 'VS Code / Sublime', note: 'Daily editors tuned for Python & TS' },
-      { name: 'TLS & HTTP Audits', note: 'Header fingerprinting & security verification' }
-    ]
+    githubUrl: 'https://github.com/Faxad-dev/Face-Mesh-'
   }
 ]
