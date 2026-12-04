@@ -327,7 +327,7 @@ export function ContactFooter() {
 
         <div className='font-editorial-mono mt-16 flex flex-col gap-4 border-t border-[#f6f4f0]/12 pt-8 text-[11px] tracking-[0.16em] text-[#f6f4f0]/50 uppercase sm:flex-row sm:items-center sm:justify-between'>
           <span>
-            Fahad Akhtar ({PROFILE.handle}) · {PROFILE.location}
+            Fahad Akhtar (fatherindigogugul · {PROFILE.handle}) · {PROFILE.location}
           </span>
           <a href='#top' className='text-[#f6f4f0]/75 transition-colors hover:text-[#ff4829]'>
             Back to top ↑

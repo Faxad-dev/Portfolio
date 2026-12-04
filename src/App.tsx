@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import Elias from '@/components/ui/elias-author-hero'
 import { HERO_BOOKS, HERO_LETTER, HERO_SOCIAL_LINKS, PROFILE } from '@/src/data/portfolio'
 
@@ -19,6 +19,14 @@ const isCapture = () => typeof window !== 'undefined' && /[?&]capture=1/.test(wi
 
 export default function App() {
   const [capture] = useState(isCapture)
+
+  useEffect(() => {
+    const url = window.location.origin + window.location.pathname
+    const canonical = document.querySelector('link[rel="canonical"]')
+    if (canonical) canonical.setAttribute('href', url)
+    const ogUrl = document.querySelector('meta[property="og:url"]')
+    if (ogUrl) ogUrl.setAttribute('content', url)
+  }, [])
 
   return (
     <div className='min-h-screen bg-[#f6f4f0] text-[#171412]'>

@@ -61,7 +61,7 @@ export function AboutSection() {
                 Download CV (PDF)
               </a>
               <span className='font-editorial-mono text-[11px] tracking-[0.14em] text-[#77716e] uppercase'>
-                Handle · {PROFILE.handle}
+                Handle · fatherindigogugul · {PROFILE.handle}
               </span>
             </div>
           </div>
