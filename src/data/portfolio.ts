@@ -1,3 +1,5 @@
+import type { EliasBook, EliasLetter, EliasSocialLink } from '@/components/ui/elias-author-hero'
+
 export type ProjectCategory = 'all' | 'web' | 'vision' | 'security'
 
 export interface PortfolioProject {
@@ -269,3 +271,74 @@ export const PROJECTS: PortfolioProject[] = [
     githubUrl: 'https://github.com/Faxad-dev/Face-Mesh-'
   }
 ]
+
+export const HERO_BOOKS: EliasBook[] = [
+  {
+    label: 'Clinic Token',
+    title: 'Clinic Token',
+    coverLines: ['Clinic', 'Token'],
+    topics: ['React', 'TypeScript', 'Vercel'],
+    art: 'sunrise',
+    colors: { cover: '#171412', type: '#171412', spine: '#ff4829' },
+    chapter: '01 · Web & TypeScript',
+    chapterTitle: 'Live Queue & Booking',
+    text: 'Department-indexed specialist discovery with automated token assignment and waiting-room tracking.'
+  },
+  {
+    label: 'DriveGuard AI',
+    title: 'DriveGuard AI',
+    coverLines: ['DriveGuard', 'AI'],
+    topics: ['Python', 'OpenCV', 'MediaPipe'],
+    art: 'lamp',
+    colors: { cover: '#171412', type: '#171412', spine: '#ff4829' },
+    chapter: '02 · Computer Vision',
+    chapterTitle: 'Ocular Fatigue HUD',
+    text: 'Real-time eye closure and blink-rate telemetry with graduated multi-stage spoken drowsiness alerts.'
+  },
+  {
+    label: 'Stackscope',
+    title: 'Stackscope',
+    coverLines: ['Stack', 'scope'],
+    topics: ['Python', 'TLS Audits', 'JSON'],
+    art: 'path',
+    colors: { cover: '#171412', type: '#171412', spine: '#ff4829' },
+    chapter: '03 · Security Tooling',
+    chapterTitle: '83 Stack Signatures',
+    text: 'Evidence-backed web technology fingerprinter with TLS checks, header audits, and Tkinter GUI export.'
+  },
+  {
+    label: 'Face Mesh Pro',
+    title: 'Face Mesh Pro',
+    coverLines: ['Face Mesh', 'Pro'],
+    topics: ['JavaScript', 'Canvas', '468 Landmarks'],
+    art: 'days',
+    colors: { cover: '#171412', type: '#171412', spine: '#ff4829' },
+    chapter: '04 · Vision in Browser',
+    chapterTitle: 'EAR / MAR Telemetry',
+    text: 'Client-side 468-point facial landmark analysis tracking blinks, mouth ratio, gaze, and head pose.'
+  }
+]
+
+export const HERO_LETTER: EliasLetter = {
+  eyebrow: 'Engineering Notes',
+  greeting: 'Dear builder,',
+  stamp: 'Shipped',
+  postmark: 'Multan',
+  seal: 'FA',
+  sealing: 'Sealing note',
+  counter: 'Note',
+  messages: [
+    'Every interface should feel effortless on the surface because the state underneath is honest and predictable.',
+    'From 468 facial landmarks in the browser to 83 HTTP and TLS fingerprints, I build tools that show their evidence.',
+    'Grounded in C, C++, Python, and TypeScript at NFC IET Multan — always shipping practical software for real use.'
+  ]
+}
+
+export const HERO_SOCIAL_LINKS: EliasSocialLink[] = [
+  { label: 'GitHub', href: PROFILE.githubUrl },
+  { label: 'LinkedIn', href: PROFILE.linkedinUrl },
+  { label: 'Instagram', href: PROFILE.instagramUrl },
+  { label: 'ORCID', href: PROFILE.orcidUrl },
+  { label: 'CV (PDF)', href: PROFILE.cvUrl }
+]
+
